@@ -1,25 +1,67 @@
 {
   "signal_date": "2026-12-11",
-  "state": "BEAR",
-  "target": "CASH 100%",
-  "changed": false,
-  "qqq": 640.57,
-  "ma250": 672.07,
-  "ma_gap": -4.69,
-  "upper": 678.79,
-  "lower": 638.46,
-  "vix": 23.51,
-  "vix10": 21.53,
-  "high252": 759.66,
-  "drawdown": -15.68,
-  "previous": "CASH 100%",
+  "updated_at": "2026-12-13 22:46 KST",
   "data_status": "정상",
-  "qqq_latest": "2026-12-11",
-  "vix_latest": "2026-12-11",
-  "common_end": "2026-12-11",
-  "lag_days": 0,
-  "updated_at": "2026-12-12 06:20 KST",
+  "target": "QLD 75% + TQQQ 25% (2.25x)",
+  "final_leverage": 2.25,
+  "base_leverage": 2.25,
+  "previous": "CASH 100%",
+  "changed": true,
+  "warning_count": 0,
+  "risk_level": "NORMAL",
+  "risk_text": "중대 경보 없음 — 추세 기반 위험선호 구간",
+  "reason": "200일 심판 2.25x + 250일 심판 2.25x → 평균 후 낮은 단계 2.25x → 최종 2.25x",
+  "judges": {
+    "ma200": {
+      "state": "하락",
+      "leverage": 2.25,
+      "detail": "NDX가 MA200 대비 -6.69%"
+    },
+    "ma250": {
+      "state": "하락",
+      "leverage": 2.25,
+      "detail": "NDX가 MA250 대비 -4.74%"
+    }
+  },
+  "warnings": {
+    "bubble": {
+      "on": false,
+      "detail": "최근 발생 없음"
+    },
+    "inversion": {
+      "on": false,
+      "detail": "최근 발생 없음"
+    },
+    "short_rate": {
+      "on": false,
+      "detail": "최근 발생 없음"
+    },
+    "dd25": {
+      "on": false,
+      "detail": "OFF"
+    }
+  },
+  "reentry": {
+    "active": false,
+    "floor": null
+  },
+  "market": {
+    "ndx": 26312.85,
+    "ma200": 28197.97,
+    "ma250": 27621.05,
+    "vix": 23.25,
+    "vix10": 21.5,
+    "drawdown_pct": -15.73,
+    "t10y2y": 0.14,
+    "dgs3mo": 4.36,
+    "baa10y": 1.56
+  },
   "history": [
+    {
+      "date": "2026-12-11",
+      "target": "QLD 75% + TQQQ 25% (2.25x)",
+      "previous": "CASH 100%"
+    },
     {
       "date": "2026-11-20",
       "target": "CASH 100%",
@@ -45,5 +87,13 @@
       "target": "TQQQ 100% (3.0x)",
       "previous": "TQQQ 100% (3.0x)"
     }
-  ]
+  ],
+  "backtest": {
+    "cagr_pct": 32.86,
+    "mdd_pct": -61.52,
+    "calmar": 0.534,
+    "qqq_mdd_pct": -82.96,
+    "period": "1991-01-02 ~ 2026-09-23",
+    "note": "현재 표시값은 장기 검산용 proxy 결과. 금리 경보 완전판 백테스트 확정 후 교체 권장."
+  }
 }
