@@ -1,412 +1,274 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QQQ Strategy Dashboard</title>
-
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>TRIPOD 2.0 Dashboard</title>
   <style>
-    * {
-      box-sizing: border-box;
+    :root{
+      --bg:#090b0f; --panel:#11151b; --panel2:#151a22; --line:#252c37;
+      --text:#f3f5f7; --muted:#8f9bad; --gold:#e7b86a; --green:#46d394;
+      --yellow:#f4c95d; --orange:#ff9d57; --red:#ff6470; --blue:#6ca8ff;
+      --radius:18px; --shadow:0 18px 50px rgba(0,0,0,.28);
     }
-
-    body {
-      margin: 0;
-      background: #0b1020;
-      color: #f5f7fb;
-      font-family: -apple-system, BlinkMacSystemFont,
-                   "Segoe UI", Roboto, Arial, sans-serif;
+    *{box-sizing:border-box}
+    body{
+      margin:0;background:
+      radial-gradient(circle at 20% -10%,rgba(231,184,106,.09),transparent 30%),
+      radial-gradient(circle at 100% 0%,rgba(108,168,255,.06),transparent 24%),var(--bg);
+      color:var(--text);font-family:Inter,Pretendard,"Noto Sans KR",system-ui,-apple-system,sans-serif;
+      min-height:100vh;
     }
-
-    .container {
-      max-width: 720px;
-      margin: auto;
-      padding: 20px 16px 50px;
+    .wrap{max-width:1240px;margin:auto;padding:28px 20px 72px}
+    .topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}
+    .brand h1{font-size:clamp(28px,4vw,48px);margin:0;letter-spacing:-1.5px}
+    .brand h1 span{color:var(--gold)}
+    .brand p{margin:7px 0 0;color:var(--muted);font-size:14px}
+    .updated{font-size:12px;color:var(--muted);text-align:right;line-height:1.65}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--panel);
+      border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero{grid-column:span 12;padding:28px;display:grid;grid-template-columns:1.25fr .75fr;gap:24px}
+    .eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .hero-signal{font-size:clamp(48px,8vw,88px);font-weight:900;letter-spacing:-4px;line-height:.95;margin:12px 0 10px}
+    .hero-target{font-size:20px;font-weight:750;margin-bottom:16px}
+    .pillrow{display:flex;flex-wrap:wrap;gap:8px}
+    .pill{padding:7px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px;background:#0d1116}
+    .pill strong{color:var(--text)}
+    .hero-right{display:flex;flex-direction:column;justify-content:center}
+    .riskbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 14px}
+    .riskseg{height:8px;border-radius:999px;background:#242a33}
+    .riskseg.active.normal{background:var(--green)} .riskseg.active.caution{background:var(--yellow)}
+    .riskseg.active.risk{background:var(--orange)} .riskseg.active.defense{background:var(--red)}
+    .risklabel{font-size:24px;font-weight:850}.sub{color:var(--muted);font-size:13px;line-height:1.6}
+    .judges{grid-column:span 7;padding:22px}.warnings{grid-column:span 5;padding:22px}
+    .section-title{font-size:17px;font-weight:850;margin:0 0 16px}
+    .judgegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .judge{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:17px}
+    .judge .name{color:var(--muted);font-size:12px}.judge .state{font-size:27px;font-weight:900;margin:6px 0}
+    .judge .lev{font-size:15px;color:var(--gold);font-weight:800}
+    .warninggrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .warning{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:14px}
+    .warning .wname{font-size:12px;color:var(--muted)} .warning .wstate{font-size:18px;font-weight:900;margin-top:5px}
+    .on{color:var(--red)} .off{color:var(--green)}
+    .metrics{grid-column:span 12;display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);overflow:hidden}
+    .metric{background:var(--panel);padding:18px}.metric .k{font-size:11px;color:var(--muted);margin-bottom:7px}.metric .v{font-size:20px;font-weight:850}
+    .decision{grid-column:span 12;padding:22px}.decisionline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .box{padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-weight:800}
+    .arrow{color:var(--muted)}
+    .charts{grid-column:span 12;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .chartcard{padding:16px}.chartcard img{display:block;width:100%;border-radius:12px;background:#fff}
+    .history{grid-column:span 7;padding:22px}.backtest{grid-column:span 5;padding:22px}
+    table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}
+    th{color:var(--muted);font-weight:600}.num{text-align:right}
+    .notice{grid-column:span 12;padding:17px 20px;color:var(--muted);font-size:12px;line-height:1.65}
+    .stale{color:var(--yellow);font-weight:750}
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}.judges,.warnings,.history,.backtest{grid-column:span 12}
+      .metrics{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}
+      .topbar{flex-direction:column}.updated{text-align:left}
     }
-
-    .header {
-      text-align: center;
-      margin: 12px 0 24px;
-    }
-
-    .header h1 {
-      margin: 0;
-      font-size: 26px;
-    }
-
-    .header p {
-      color: #9ca8bd;
-      margin-top: 8px;
-    }
-
-    .card {
-      background: #151c2f;
-      border: 1px solid #26304a;
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 14px;
-    }
-
-    .center {
-      text-align: center;
-    }
-
-    .state {
-      font-size: 30px;
-      font-weight: 800;
-      margin: 10px 0;
-    }
-
-    .bull {
-      color: #4ade80;
-    }
-
-    .bear {
-      color: #fb7185;
-    }
-
-    .target {
-      font-size: 27px;
-      font-weight: 800;
-      margin: 12px 0;
-    }
-
-    .action {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 30px;
-      font-weight: 800;
-      margin-top: 8px;
-    }
-
-    .no-trade {
-      background: rgba(74,222,128,.14);
-      color: #4ade80;
-    }
-
-    .trade {
-      background: rgba(251,113,133,.15);
-      color: #fb7185;
-    }
-
-    .row {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 11px 0;
-      border-bottom: 1px solid #26304a;
-    }
-
-    .row:last-child {
-      border-bottom: 0;
-    }
-
-    .label {
-      color: #9ca8bd;
-    }
-
-    .value {
-      font-weight: 700;
-      text-align: right;
-    }
-
-    .section-title {
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .chart {
-      width: 100%;
-      border-radius: 12px;
-      margin-top: 10px;
-    }
-
-    .footer {
-      text-align: center;
-      color: #75829a;
-      font-size: 12px;
-      margin-top: 25px;
-    }
-
-    .loading {
-      text-align: center;
-      padding: 50px 10px;
-      color: #9ca8bd;
-    }
+    @media(max-width:520px){.judgegrid,.warninggrid{grid-template-columns:1fr}.hero-signal{letter-spacing:-2px}.wrap{padding:18px 12px 50px}}
   </style>
 </head>
-
 <body>
-
-<div class="container">
-
-  <div class="header">
-    <h1>📊 QQQ Strategy</h1>
-    <p id="signalDate">데이터 불러오는 중...</p>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <h1>TRIPOD <span>2.0</span></h1>
+      <p>Nasdaq-100 regime & risk dashboard · 종가 기준 · 다음 거래일 적용</p>
+    </div>
+    <div class="updated">
+      <div id="signalDate">신호 기준일 —</div>
+      <div id="updatedAt">업데이트 —</div>
+      <div id="dataStatus">데이터 상태 —</div>
+    </div>
   </div>
 
-  <div id="dashboard" class="loading">
-    대시보드 데이터를 불러오는 중입니다.
-  </div>
+  <main class="grid">
+    <section class="card hero">
+      <div>
+        <div class="eyebrow">Current allocation</div>
+        <div class="hero-signal" id="leverage">—</div>
+        <div class="hero-target" id="target">불러오는 중…</div>
+        <div class="pillrow">
+          <div class="pill">이전 <strong id="previous">—</strong></div>
+          <div class="pill">변경 <strong id="changed">—</strong></div>
+          <div class="pill">활성 경보 <strong id="warningCount">—</strong></div>
+          <div class="pill">재진입 <strong id="reentry">—</strong></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="eyebrow">Risk regime</div>
+        <div class="riskbar">
+          <div id="seg0" class="riskseg"></div><div id="seg1" class="riskseg"></div>
+          <div id="seg2" class="riskseg"></div><div id="seg3" class="riskseg"></div>
+        </div>
+        <div class="risklabel" id="riskLevel">—</div>
+        <div class="sub" id="riskText">현재 추세·변동성·경보를 종합해 위험 구간을 표시합니다.</div>
+      </div>
+    </section>
 
+    <section class="card judges">
+      <h2 class="section-title">두 심판</h2>
+      <div class="judgegrid">
+        <div class="judge">
+          <div class="name">200일선 심판</div>
+          <div class="state" id="judge200State">—</div>
+          <div class="lev" id="judge200Lev">—</div>
+          <div class="sub" id="judge200Detail">—</div>
+        </div>
+        <div class="judge">
+          <div class="name">250일선 심판</div>
+          <div class="state" id="judge250State">—</div>
+          <div class="lev" id="judge250Lev">—</div>
+          <div class="sub" id="judge250Detail">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card warnings">
+      <h2 class="section-title">위험 경보 4개</h2>
+      <div class="warninggrid">
+        <div class="warning"><div class="wname">거품</div><div id="bubble" class="wstate">—</div><div id="bubbleMeta" class="sub">—</div></div>
+        <div class="warning"><div class="wname">금리 역전</div><div id="inversion" class="wstate">—</div><div id="inversionMeta" class="sub">—</div></div>
+        <div class="warning"><div class="wname">단기 금리</div><div id="shortRate" class="wstate">—</div><div id="shortRateMeta" class="sub">—</div></div>
+        <div class="warning"><div class="wname">고점 -25%</div><div id="dd25" class="wstate">—</div><div id="dd25Meta" class="sub">—</div></div>
+      </div>
+    </section>
+
+    <section class="card metrics">
+      <div class="metric"><div class="k">NDX</div><div class="v" id="ndx">—</div></div>
+      <div class="metric"><div class="k">VIX / VIX10</div><div class="v" id="vix">—</div></div>
+      <div class="metric"><div class="k">252일 고점 대비</div><div class="v" id="dd">—</div></div>
+      <div class="metric"><div class="k">10Y − 2Y</div><div class="v" id="spread">—</div></div>
+      <div class="metric"><div class="k">3개월 금리</div><div class="v" id="dgs3mo">—</div></div>
+      <div class="metric"><div class="k">BAA 스프레드</div><div class="v" id="baa">—</div></div>
+    </section>
+
+    <section class="card decision">
+      <h2 class="section-title">오늘의 판정 흐름</h2>
+      <div class="decisionline">
+        <div class="box" id="d200">200일 —</div><div class="arrow">+</div>
+        <div class="box" id="d250">250일 —</div><div class="arrow">→ 평균/하향</div>
+        <div class="box" id="dbase">기본 —</div><div class="arrow">→ 경보/재진입</div>
+        <div class="box" id="dfinal">최종 —</div>
+      </div>
+      <div class="sub" id="reason" style="margin-top:13px">—</div>
+    </section>
+
+    <section class="charts">
+      <div class="card chartcard"><img src="ndx_trend.png" alt="NDX trend chart"></div>
+      <div class="card chartcard"><img src="vix_risk.png" alt="VIX chart"></div>
+      <div class="card chartcard"><img src="ndx_drawdown.png" alt="drawdown chart"></div>
+      <div class="card chartcard"><img src="leverage_history.png" alt="leverage history chart"></div>
+    </section>
+
+    <section class="card history">
+      <h2 class="section-title">최근 포지션 변경</h2>
+      <table><thead><tr><th>기준일</th><th>이전</th><th>현재</th></tr></thead><tbody id="historyBody"></tbody></table>
+    </section>
+
+    <section class="card backtest">
+      <h2 class="section-title">장기 백테스트 참고</h2>
+      <table>
+        <tbody>
+          <tr><th>CAGR</th><td class="num" id="btCagr">—</td></tr>
+          <tr><th>MDD</th><td class="num" id="btMdd">—</td></tr>
+          <tr><th>Calmar</th><td class="num" id="btCalmar">—</td></tr>
+          <tr><th>QQQ MDD</th><td class="num" id="btQqqMdd">—</td></tr>
+          <tr><th>검증기간</th><td class="num" id="btPeriod">—</td></tr>
+        </tbody>
+      </table>
+      <div class="sub" id="btNote">—</div>
+    </section>
+
+    <section class="card notice">
+      TRIPOD 2.0은 투자판단 보조용 규칙 기반 시스템입니다. 레버리지 ETF는 일일 수익률을 추종하므로 장기 누적수익이 단순 배수와 달라질 수 있습니다.
+      표시된 신호는 종가 데이터 기준이며 실제 주문 체결 가격·세금·슬리피지·추적오차에 따라 결과가 달라질 수 있습니다.
+    </section>
+  </main>
 </div>
 
 <script>
-async function loadDashboard() {
-
-  try {
-
-    const response = await fetch(
-      "dashboard.json?t=" + new Date().getTime()
-    );
-
-    if (!response.ok) {
-      throw new Error("dashboard.json 없음");
-    }
-
-    const d = await response.json();
-
-    document.getElementById("signalDate").innerText =
-      d.signal_date + " 종가 기준";
-
-    const stateClass =
-      d.state === "BULL" ? "bull" : "bear";
-
-    const stateIcon =
-      d.state === "BULL" ? "🟢" : "🔴";
-
-    const actionClass =
-      d.changed ? "trade" : "no-trade";
-
-    const actionText =
-      d.changed ? "🚨 매매 필요" : "✅ 매매 없음";
-
-    document.getElementById("dashboard").className = "";
-
-    document.getElementById("dashboard").innerHTML = `
-
-      <div class="card center">
-
-        <div class="label">시장 상태</div>
-
-        <div class="state ${stateClass}">
-          ${stateIcon} ${d.state}
-        </div>
-
-        <div class="label">현재 목표 포지션</div>
-
-        <div class="target">
-          ${d.target}
-        </div>
-
-        <div class="action ${actionClass}">
-          ${actionText}
-        </div>
-
-      </div>
-
-
-      
-
-        <div class="section-title">
-          📋 최근 포지션 변경
-        </div>
-
-        ${
-          d.history && d.history.length > 0
-
-          ? d.history.map((item, index) => `
-
-              <div class="row">
-
-                <span class="label">
-                  ${item.date}
-                  ${index === 0 ? " · 최근" : ""}
-                </span>
-
-                <span class="value">
-                  ${item.target}
-                </span>
-
-              </div>
-
-            `).join("")
-
-          : `
-
-              <div class="row">
-                <span class="label">
-                  기록
-                </span>
-
-                <span class="value">
-                  아직 없음
-                </span>
-              </div>
-
-            `
-        }
-
-      </div>
-
-
-      
-
-        <div class="section-title">
-          시장 지표
-        </div>
-
-        <div class="row">
-          <span class="label">QQQ</span>
-          <span class="value">$${Number(d.qqq).toFixed(2)}</span>
-        </div>
-
-        <div class="row">
-          <span class="label">MA250</span>
-          <span class="value">$${Number(d.ma250).toFixed(2)}</span>
-        </div>
-
-        <div class="row">
-          <span class="label">MA250 대비</span>
-          <span class="value">${Number(d.ma_gap).toFixed(2)}%</span>
-        </div>
-
-        <div class="row">
-          <span class="label">Bull 전환선 (+1%)</span>
-          <span class="value">$${Number(d.upper).toFixed(2)}</span>
-        </div>
-
-        <div class="row">
-          <span class="label">Bear 전환선 (-5%)</span>
-          <span class="value">$${Number(d.lower).toFixed(2)}</span>
-        </div>
-
-        <div class="row">
-          <span class="label">VIX</span>
-          <span class="value">${Number(d.vix).toFixed(2)}</span>
-        </div>
-
-        <div class="row">
-          <span class="label">VIX10</span>
-          <span class="value">${Number(d.vix10).toFixed(2)}</span>
-        </div>
-
-        <div class="row">
-          <span class="label">52주 고점</span>
-          <span class="value">$${Number(d.high252).toFixed(2)}</span>
-        </div>
-
-        <div class="row">
-          <span class="label">52주 Drawdown</span>
-          <span class="value">${Number(d.drawdown).toFixed(2)}%</span>
-        </div>
-
-      </div>
-
-
-      
-
-        <div class="section-title">
-          포지션
-        </div>
-
-        <div class="row">
-          <span class="label">이전</span>
-          <span class="value">${d.previous}</span>
-        </div>
-
-        <div class="row">
-          <span class="label">현재</span>
-          <span class="value">${d.target}</span>
-        </div>
-
-      </div>
-
-
-      <div class="card">
-
-        <div class="section-title">
-          📈 QQQ 추세 / MA250
-        </div>
-
-        <div class="label">
-          Bull +1% · Bear -5% 전환선
-        </div>
-
-        <img
-          class="chart"
-          src="qqq_ma250.png?t=${new Date().getTime()}"
-          alt="QQQ MA250 Chart"
-        >
-
-      </div>
-
-
-      <div class="card">
-
-        <div class="section-title">
-          ⚡ VIX 위험도
-        </div>
-
-        <div class="label">
-          VIX10 기준 · 18 / 28 전략 임계값
-        </div>
-
-        <img
-          class="chart"
-          src="vix_vix10.png?t=${new Date().getTime()}"
-          alt="VIX VIX10 Chart"
-        >
-
-      </div>
-
-
-      <div class="card">
-
-        <div class="section-title">
-          📉 QQQ 52주 Drawdown
-        </div>
-
-        <div class="label">
-          -9% 전략 위험 기준선
-        </div>
-
-        <img
-          class="chart"
-          src="qqq_drawdown.png?t=${new Date().getTime()}"
-          alt="QQQ Drawdown Chart"
-        >
-
-      </div>
-
-
-      <div class="footer">
-
-        데이터 상태: ${d.data_status}<br><br>
-
-        마지막 자동 업데이트<br>
-        ${d.updated_at}
-
-      </div>
-    `;
-
-  }
-
-  catch(error) {
-
-    document.getElementById("dashboard").innerHTML = `
-      <div class="card center">
-        ⚠️ 아직 대시보드 데이터가 없습니다.<br><br>
-        다음 단계에서 자동 데이터를 연결합니다.
-      </div>
-    `;
-
+const $ = id => document.getElementById(id);
+const fmt = (x,d=2) => (x===null||x===undefined||Number.isNaN(Number(x))) ? "—" : Number(x).toLocaleString("ko-KR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct = x => (x===null||x===undefined) ? "—" : `${Number(x).toFixed(2)}%`;
+const lev = x => Number(x) === 0 ? "CASH" : `${Number(x).toFixed(2)}x`;
+const setWarn = (id, on) => { const e=$(id); e.textContent=on?"ON":"OFF"; e.className=`wstate ${on?"on":"off"}`; };
+function riskUI(level){
+  const map={NORMAL:[0,"normal","정상"],CAUTION:[1,"caution","주의"],RISK:[2,"risk","위험"],DEFENSE:[3,"defense","방어"]};
+  const [idx,cls,label]=map[level]||map.CAUTION;
+  for(let i=0;i<4;i++) $(`seg${i}`).className="riskseg"+(i===idx?` active ${cls}`:"");
+  $("riskLevel").textContent=label;
+}
+async function load(){
+  try{
+    const r=await fetch(`dashboard.json?t=${Date.now()}`,{cache:"no-store"});
+    if(!r.ok) throw new Error(`HTTP ${r.status}`);
+    const d=await r.json();
+
+    $("signalDate").textContent=`신호 기준일 ${d.signal_date||"—"}`;
+    $("updatedAt").textContent=`업데이트 ${d.updated_at||"—"}`;
+    $("dataStatus").innerHTML=`데이터 상태 <span class="${d.data_status==="정상"?"":"stale"}">${d.data_status||"—"}</span>`;
+
+    $("leverage").textContent=lev(d.final_leverage);
+    $("target").textContent=d.target||"—";
+    $("previous").textContent=d.previous||"—";
+    $("changed").textContent=d.changed?"매매 필요":"유지";
+    $("warningCount").textContent=`${d.warning_count ?? "—"} / 4`;
+    $("reentry").textContent=d.reentry?.active?"ON":"OFF";
+    riskUI(d.risk_level);
+    $("riskText").textContent=d.risk_text||"—";
+
+    const j200=d.judges?.ma200||{}, j250=d.judges?.ma250||{};
+    $("judge200State").textContent=j200.state||"—"; $("judge200Lev").textContent=lev(j200.leverage);
+    $("judge200Detail").textContent=j200.detail||"—";
+    $("judge250State").textContent=j250.state||"—"; $("judge250Lev").textContent=lev(j250.leverage);
+    $("judge250Detail").textContent=j250.detail||"—";
+
+    const w=d.warnings||{};
+    setWarn("bubble",!!w.bubble?.on); $("bubbleMeta").textContent=w.bubble?.detail||"—";
+    setWarn("inversion",!!w.inversion?.on); $("inversionMeta").textContent=w.inversion?.detail||"—";
+    setWarn("shortRate",!!w.short_rate?.on); $("shortRateMeta").textContent=w.short_rate?.detail||"—";
+    setWarn("dd25",!!w.dd25?.on); $("dd25Meta").textContent=w.dd25?.detail||"—";
+
+    $("ndx").textContent=fmt(d.market?.ndx);
+    $("vix").textContent=`${fmt(d.market?.vix)} / ${fmt(d.market?.vix10)}`;
+    $("dd").textContent=pct(d.market?.drawdown_pct);
+    $("spread").textContent=`${fmt(d.market?.t10y2y)}%p`;
+    $("dgs3mo").textContent=`${fmt(d.market?.dgs3mo)}%`;
+    $("baa").textContent=`${fmt(d.market?.baa10y)}%p`;
+
+    $("d200").textContent=`200일 ${lev(j200.leverage)}`;
+    $("d250").textContent=`250일 ${lev(j250.leverage)}`;
+    $("dbase").textContent=`기본 ${lev(d.base_leverage)}`;
+    $("dfinal").textContent=`최종 ${lev(d.final_leverage)}`;
+    $("reason").textContent=d.reason||"—";
+
+    const hb=$("historyBody"); hb.innerHTML="";
+    (d.history||[]).forEach(x=>{
+      const tr=document.createElement("tr");
+      tr.innerHTML=`<td>${x.date||"—"}</td><td>${x.previous||"—"}</td><td>${x.target||"—"}</td>`;
+      hb.appendChild(tr);
+    });
+    if(!(d.history||[]).length) hb.innerHTML='<tr><td colspan="3">변경 이력 없음</td></tr>';
+
+    const b=d.backtest||{};
+    $("btCagr").textContent=b.cagr_pct!=null?pct(b.cagr_pct):"—";
+    $("btMdd").textContent=b.mdd_pct!=null?pct(b.mdd_pct):"—";
+    $("btCalmar").textContent=b.calmar!=null:Number(b.calmar).toFixed(3):"—";
+    $("btQqqMdd").textContent=b.qqq_mdd_pct!=null?pct(b.qqq_mdd_pct):"—";
+    $("btPeriod").textContent=b.period||"—";
+    $("btNote").textContent=b.note||"—";
+  }catch(e){
+    $("target").textContent="dashboard.json 로드 실패";
+    $("reason").textContent=String(e);
   }
 }
-
-loadDashboard();
+load();
+setInterval(load,300000);
 </script>
-
 </body>
 </html>
