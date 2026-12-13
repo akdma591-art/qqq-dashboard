@@ -71,6 +71,7 @@
     }
     @media(max-width:520px){.judgegrid,.warninggrid{grid-template-columns:1fr}.hero-signal{letter-spacing:-2px}.wrap{padding:18px 12px 50px}}
   </style>
+<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=14996"></script>
 </head>
 <body>
 <div class="wrap">
@@ -258,7 +259,7 @@ async function load(){
     const b=d.backtest||{};
     $("btCagr").textContent=b.cagr_pct!=null?pct(b.cagr_pct):"—";
     $("btMdd").textContent=b.mdd_pct!=null?pct(b.mdd_pct):"—";
-    $("btCalmar").textContent=b.calmar!=null:Number(b.calmar).toFixed(3):"—";
+    $("btCalmar").textContent=b.calmar!=null?Number(b.calmar).toFixed(3):"—";
     $("btQqqMdd").textContent=b.qqq_mdd_pct!=null?pct(b.qqq_mdd_pct):"—";
     $("btPeriod").textContent=b.period||"—";
     $("btNote").textContent=b.note||"—";
