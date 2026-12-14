@@ -1,12 +1,12 @@
 {
-  "signal_date": "2026-12-11",
-  "updated_at": "2026-12-13 22:46 KST",
+  "signal_date": "2026-12-14",
+  "updated_at": "2026-12-15 06:21 KST",
   "data_status": "정상",
   "target": "QLD 75% + TQQQ 25% (2.25x)",
   "final_leverage": 2.25,
   "base_leverage": 2.25,
-  "previous": "CASH 100%",
-  "changed": true,
+  "previous": "QLD 75% + TQQQ 25% (2.25x)",
+  "changed": false,
   "warning_count": 0,
   "risk_level": "NORMAL",
   "risk_text": "중대 경보 없음 — 추세 기반 위험선호 구간",
@@ -15,12 +15,12 @@
     "ma200": {
       "state": "하락",
       "leverage": 2.25,
-      "detail": "NDX가 MA200 대비 -6.69%"
+      "detail": "NDX가 MA200 대비 -7.98%"
     },
     "ma250": {
       "state": "하락",
       "leverage": 2.25,
-      "detail": "NDX가 MA250 대비 -4.74%"
+      "detail": "NDX가 MA250 대비 -6.06%"
     }
   },
   "warnings": {
@@ -46,14 +46,14 @@
     "floor": null
   },
   "market": {
-    "ndx": 26312.85,
-    "ma200": 28197.97,
-    "ma250": 27621.05,
-    "vix": 23.25,
-    "vix10": 21.5,
-    "drawdown_pct": -15.73,
+    "ndx": 25951.63,
+    "ma200": 28202.93,
+    "ma250": 27624.59,
+    "vix": 24.81,
+    "vix10": 21.79,
+    "drawdown_pct": -16.89,
     "t10y2y": 0.14,
-    "dgs3mo": 4.36,
+    "dgs3mo": 4.37,
     "baa10y": 1.56
   },
   "history": [
