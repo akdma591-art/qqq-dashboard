@@ -1,6 +1,6 @@
 {
-  "signal_date": "2026-12-14",
-  "updated_at": "2026-12-15 06:21 KST",
+  "signal_date": "2026-12-23",
+  "updated_at": "2026-12-24 20:59 KST",
   "data_status": "정상",
   "target": "QLD 75% + TQQQ 25% (2.25x)",
   "final_leverage": 2.25,
@@ -15,12 +15,12 @@
     "ma200": {
       "state": "하락",
       "leverage": 2.25,
-      "detail": "NDX가 MA200 대비 -7.98%"
+      "detail": "NDX가 MA200 대비 -1.48%"
     },
     "ma250": {
       "state": "하락",
       "leverage": 2.25,
-      "detail": "NDX가 MA250 대비 -6.06%"
+      "detail": "NDX가 MA250 대비 +0.67%"
     }
   },
   "warnings": {
@@ -46,15 +46,15 @@
     "floor": null
   },
   "market": {
-    "ndx": 25951.63,
-    "ma200": 28202.93,
-    "ma250": 27624.59,
-    "vix": 24.81,
-    "vix10": 21.79,
-    "drawdown_pct": -16.89,
-    "t10y2y": 0.14,
-    "dgs3mo": 4.37,
-    "baa10y": 1.56
+    "ndx": 27865.04,
+    "ma200": 28283.49,
+    "ma250": 27679.2,
+    "vix": 15.68,
+    "vix10": 21.11,
+    "drawdown_pct": -10.76,
+    "t10y2y": 0.17,
+    "dgs3mo": 4.45,
+    "baa10y": 1.58
   },
   "history": [
     {
