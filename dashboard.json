@@ -1,26 +1,26 @@
 {
-  "signal_date": "2026-12-23",
-  "updated_at": "2026-12-24 20:59 KST",
+  "signal_date": "2026-12-24",
+  "updated_at": "2026-12-25 06:21 KST",
   "data_status": "정상",
-  "target": "QLD 75% + TQQQ 25% (2.25x)",
-  "final_leverage": 2.25,
-  "base_leverage": 2.25,
+  "target": "QQQ 50% + QLD 50% (1.5x)",
+  "final_leverage": 1.5,
+  "base_leverage": 1.5,
   "previous": "QLD 75% + TQQQ 25% (2.25x)",
-  "changed": false,
+  "changed": true,
   "warning_count": 0,
-  "risk_level": "NORMAL",
-  "risk_text": "중대 경보 없음 — 추세 기반 위험선호 구간",
-  "reason": "200일 심판 2.25x + 250일 심판 2.25x → 평균 후 낮은 단계 2.25x → 최종 2.25x",
+  "risk_level": "CAUTION",
+  "risk_text": "변동성/낙폭 조건으로 노출 축소",
+  "reason": "200일 심판 2.25x + 250일 심판 1.50x → 평균 후 낮은 단계 1.50x → 최종 1.50x",
   "judges": {
     "ma200": {
       "state": "하락",
       "leverage": 2.25,
-      "detail": "NDX가 MA200 대비 -1.48%"
+      "detail": "NDX가 MA200 대비 -1.04%"
     },
     "ma250": {
-      "state": "하락",
-      "leverage": 2.25,
-      "detail": "NDX가 MA250 대비 +0.67%"
+      "state": "상승",
+      "leverage": 1.5,
+      "detail": "NDX가 MA250 대비 +1.14%"
     }
   },
   "warnings": {
@@ -46,17 +46,22 @@
     "floor": null
   },
   "market": {
-    "ndx": 27865.04,
-    "ma200": 28283.49,
-    "ma250": 27679.2,
-    "vix": 15.68,
-    "vix10": 21.11,
-    "drawdown_pct": -10.76,
+    "ndx": 28003.51,
+    "ma200": 28298.68,
+    "ma250": 27688.64,
+    "vix": 14.82,
+    "vix10": 19.96,
+    "drawdown_pct": -10.32,
     "t10y2y": 0.17,
     "dgs3mo": 4.45,
     "baa10y": 1.58
   },
   "history": [
+    {
+      "date": "2026-12-24",
+      "target": "QQQ 50% + QLD 50% (1.5x)",
+      "previous": "QLD 75% + TQQQ 25% (2.25x)"
+    },
     {
       "date": "2026-12-11",
       "target": "QLD 75% + TQQQ 25% (2.25x)",
